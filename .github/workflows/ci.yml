@@ -1,0 +1,70 @@
+# ci.yml
+# -----------------------------------------------------------------------
+# Pipeline de Integração Contínua (CI) da API de Monitoramento de
+# Sensores IoT.
+#
+# Objetivo: a cada push ou pull request na branch main, este workflow
+# deve, automaticamente, instalar as dependências, executar a análise
+# estática de código (lint) e rodar a suíte de testes unitários,
+# reportando falha imediata caso qualquer etapa não seja bem-sucedida.
+# -----------------------------------------------------------------------
+
+name: CI - API Monitoramento IoT
+
+# Define os eventos que disparam o pipeline: qualquer push ou pull
+# request direcionado à branch principal do repositório.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    # Executa o job em uma máquina virtual Ubuntu fornecida pelo GitHub.
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1) Checkout do código: clona o repositório para dentro da máquina
+      #    virtual do runner, para que os passos seguintes tenham acesso
+      #    ao código-fonte.
+      - name: Checkout do código-fonte
+        uses: actions/checkout@v4
+
+      # 2) Configuração do ambiente de execução: instala a versão do
+      #    Node.js utilizada no projeto e habilita cache do npm para
+      #    acelerar execuções futuras do pipeline.
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # 3) Instalação de dependências declaradas no package.json /
+      #    package-lock.json. O uso de "npm ci" (em vez de "npm install")
+      #    garante instalação determinística, respeitando exatamente as
+      #    versões travadas no lockfile - prática recomendada em
+      #    pipelines de CI.
+      - name: Instalar dependências
+        run: npm ci
+
+      # 4) Etapa adicional exigida pelo trabalho: análise estática de
+      #    código (lint) com ESLint, identificando problemas de
+      #    qualidade/estilo antes mesmo de rodar os testes.
+      - name: Executar análise estática (lint)
+        run: npm run lint
+
+      # 5) Execução da suíte de testes unitários (Jest), incluindo
+      #    geração de relatório de cobertura de testes, que fica
+      #    disponível como artefato no log de execução do job.
+      - name: Executar testes unitários
+        run: npm test
+
+      # 6) Upload do relatório de cobertura como artefato do pipeline,
+      #    permitindo que ele seja baixado e inspecionado a partir da
+      #    interface do GitHub Actions.
+      - name: Publicar artefato de cobertura de testes
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-cobertura
+          path: coverage/
