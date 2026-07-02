@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "nome": "Sensor Temperatura - Galpão A",
+    "tipo": "temperatura",
+    "unidade": "°C",
+    "localizacao": "Galpão A - Setor Produção",
+    "valorAtual": 24.6,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:32:00Z",
+    "bateria": 87
+  },
+  {
+    "id": 2,
+    "nome": "Sensor Umidade - Galpão A",
+    "tipo": "umidade",
+    "unidade": "%",
+    "localizacao": "Galpão A - Setor Produção",
+    "valorAtual": 58.2,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:32:00Z",
+    "bateria": 87
+  },
+  {
+    "id": 3,
+    "nome": "Sensor Pressão - Linha 1",
+    "tipo": "pressao",
+    "unidade": "kPa",
+    "localizacao": "Linha de Produção 1",
+    "valorAtual": 101.3,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:31:45Z",
+    "bateria": 92
+  },
+  {
+    "id": 4,
+    "nome": "Sensor Vibração - Motor Compressor",
+    "tipo": "vibracao",
+    "unidade": "mm/s",
+    "localizacao": "Casa de Máquinas",
+    "valorAtual": 2.1,
+    "status": "alerta",
+    "ultimaLeitura": "2026-06-28T14:30:10Z",
+    "bateria": 45
+  },
+  {
+    "id": 5,
+    "nome": "Sensor CO2 - Sala de Controle",
+    "tipo": "co2",
+    "unidade": "ppm",
+    "localizacao": "Sala de Controle",
+    "valorAtual": 612,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:33:02Z",
+    "bateria": 78
+  },
+  {
+    "id": 6,
+    "nome": "Sensor Luminosidade - Pátio Externo",
+    "tipo": "luminosidade",
+    "unidade": "lux",
+    "localizacao": "Pátio Externo",
+    "valorAtual": 15400,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:29:55Z",
+    "bateria": 66
+  },
+  {
+    "id": 7,
+    "nome": "Sensor Nível - Reservatório de Água",
+    "tipo": "nivel",
+    "unidade": "%",
+    "localizacao": "Reservatório Central",
+    "valorAtual": 73,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:28:40Z",
+    "bateria": 81
+  },
+  {
+    "id": 8,
+    "nome": "Sensor Fumaça - Almoxarifado",
+    "tipo": "fumaca",
+    "unidade": "booleano",
+    "localizacao": "Almoxarifado B",
+    "valorAtual": 0,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:27:12Z",
+    "bateria": 95
+  },
+  {
+    "id": 9,
+    "nome": "Sensor Corrente Elétrica - Painel Principal",
+    "tipo": "corrente",
+    "unidade": "A",
+    "localizacao": "Painel Elétrico Principal",
+    "valorAtual": 18.4,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:34:20Z",
+    "bateria": 100
+  },
+  {
+    "id": 10,
+    "nome": "Sensor Temperatura - Câmara Fria",
+    "tipo": "temperatura",
+    "unidade": "°C",
+    "localizacao": "Câmara Fria 01",
+    "valorAtual": -18.2,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:33:50Z",
+    "bateria": 73
+  },
+  {
+    "id": 11,
+    "nome": "Sensor GPS - Frota Manutenção 01",
+    "tipo": "geolocalizacao",
+    "unidade": "lat/long",
+    "localizacao": "Móvel - Veículo MT-01",
+    "valorAtual": "-27.1953,-49.6437",
+    "status": "offline",
+    "ultimaLeitura": "2026-06-28T09:12:00Z",
+    "bateria": 12
+  },
+  {
+    "id": 12,
+    "nome": "Sensor Ruído - Linha 2",
+    "tipo": "ruido",
+    "unidade": "dB",
+    "localizacao": "Linha de Produção 2",
+    "valorAtual": 78.5,
+    "status": "ativo",
+    "ultimaLeitura": "2026-06-28T14:31:00Z",
+    "bateria": 60
+  }
+]
